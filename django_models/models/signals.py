@@ -45,7 +45,7 @@ class SignalsModel(SerializerModel):
             Dictionary containing context information for signal handlers
         """
         force_insert = kwargs.get("force_insert", False)
-        creation_conditions = (self.id is None, force_insert is True)
+        creation_conditions = (self._state.adding, force_insert is True)
         context = {"is_creation": any(creation_conditions)}
         context.update(kwargs)
         return context

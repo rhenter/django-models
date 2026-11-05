@@ -10,10 +10,10 @@ pytestmark = pytest.mark.django_db
 
 def test_uuid_primary_key_field():
     obj = SampleModel(name="Name")
-    assert obj.pk is None
-    obj.save()
-    assert obj.pk is not None
     assert isinstance(obj.pk, uuid.UUID)
+    pk = obj.pk
+    obj.save()
+    assert obj.pk == pk
 
 
 @pytest.mark.parametrize("value", ("1", "123", "00123", "000"))

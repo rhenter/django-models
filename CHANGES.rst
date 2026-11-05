@@ -1,5 +1,11 @@
 Changelog
 =========
+1.1.1
+~~~~~
+
+- Fixed ``UUIDPrimaryKeyField`` having no default, which broke ``bulk_create``
+- ``SignalsModel`` now detects creation with ``_state.adding`` instead of ``id is None``
+
 1.1.0
 ~~~~~
 
